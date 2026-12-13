@@ -1,0 +1,32 @@
+.cta {
+  padding: 5rem 2rem;
+  justify-content: space-around;
+  background: #111;
+  text-align: center;
+}
+
+.cta h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #f0f0f0;
+  margin-bottom: 0.75rem;
+}
+
+.cta p {
+  color: #888;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.btn-cta {
+  background: #f7931a;
+  color: #fff;
+  padding: 0.85rem 2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.btn-cta:hover { background: #e07d0e; }

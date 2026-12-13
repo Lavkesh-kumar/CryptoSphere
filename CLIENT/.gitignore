@@ -1,0 +1,15 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+build
+
+# Environment variables
+.env
+
+# Editor directories and files
+.DS_Store
+
+# Cache
+.vite/
