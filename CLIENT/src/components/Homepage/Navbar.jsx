@@ -1,8 +1,17 @@
 import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import './Navbar.css'
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const navigate = useNavigate()
+  const user = JSON.parse(localStorage.getItem('user'))
+
+  const handleLogout = () => {
+    localStorage.removeItem('token')
+    localStorage.removeItem('user')
+    navigate('/login')
+  }
 
   return (
     <nav className="navbar">
@@ -17,8 +26,17 @@ function Navbar() {
         <li><a href="#features">Features</a></li>
       </ul>
       <div className={`navbar-actions ${menuOpen ? 'open' : ''}`}>
-        <a href="#login" className="btn-login">Login</a>
-        <a href="#signup" className="btn-signup">Sign Up</a>
+        {user ? (
+          <>
+            <span className="navbar-username">Hi, {user.first_name}</span>
+            <button className="btn-logout" onClick={handleLogout}>Logout</button>
+          </>
+        ) : (
+          <>
+            <Link to="/login" className="btn-login">Login</Link>
+            <Link to="/signup" className="btn-signup">Sign Up</Link>
+          </>
+        )}
       </div>
     </nav>
   )
