@@ -1,0 +1,116 @@
+.sell {
+  min-height: 100vh;
+  background: #0f0f0f;
+  padding: 2rem 3rem;
+  color: #f0f0f0;
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.btn-back:hover { color: #f7931a; }
+
+.sell-card {
+  background: #161616;
+  border: 1px solid #1e1e1e;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 480px;
+}
+
+.sell-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.sell-header img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+.sell-header h2 { font-size: 1.4rem; font-weight: 700; }
+.coin-sym { color: #555; font-size: 1rem; font-weight: 400; }
+.sell-price { color: #aaa; font-size: 1rem; margin-top: 0.25rem; }
+
+.sell-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: #0f0f0f;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.sell-stats div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.sell-stats div span:first-child { color: #555; }
+.sell-stats div span:last-child { color: #f0f0f0; font-weight: 500; }
+
+.sell-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sell-form label { color: #666; font-size: 0.85rem; }
+
+.sell-form input {
+  background: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: #f0f0f0;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.sell-form input:focus { border-color: #ef4444; }
+
+.sell-estimate { color: #555; font-size: 0.85rem; }
+
+.sell-form button {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 0.5rem;
+}
+
+.sell-form button:hover { background: #dc2626; }
+.sell-form button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.sell-error { color: #ef4444; font-size: 0.85rem; }
+.sell-success { color: #22c55e; font-size: 0.85rem; }
+
+.sell-state {
+  min-height: 100vh;
+  background: #0f0f0f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+}
+
+.sell-state.error { color: #ef4444; }

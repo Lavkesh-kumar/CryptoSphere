@@ -185,7 +185,7 @@ router.post("/stock/remove", auth, async (req, res, next) => {
           },
         },
       ],
-      { new: true }
+      { new: true, updatePipeline: true }
     );
 
     if (!result) {
