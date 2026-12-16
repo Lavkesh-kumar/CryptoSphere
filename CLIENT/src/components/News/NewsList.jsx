@@ -11,12 +11,24 @@ function NewsList() {
   useEffect(() => {
     const fetchNews = async () => {
       try {
+        const cached = localStorage.getItem('news')
+        const cachedAt = localStorage.getItem('news_fetchedAt')
+        const TTL = 24 * 60 * 60 * 1000 // 24 hours
+
+        if (cached && cachedAt && (Date.now() - parseInt(cachedAt)) < TTL) {
+          setArticles(JSON.parse(cached))
+          setLoading(false)
+          return
+        }
+
         const token = localStorage.getItem('token')
         const res = await fetch(`${API}/api/news`, {
           headers: { Authorization: `Bearer ${token}` },
         })
         const data = await res.json()
         if (!res.ok) throw new Error(data.message)
+        localStorage.setItem('news', JSON.stringify(data.data))
+        localStorage.setItem('news_fetchedAt', Date.now().toString())
         setArticles(data.data)
       } catch (err) {
         setError(err.message)
