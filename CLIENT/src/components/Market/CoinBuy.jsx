@@ -46,6 +46,9 @@ function CoinBuy() {
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.message)
+      const tx = JSON.parse(localStorage.getItem('transactions') || '[]')
+      tx.push({ type: 'buy', coinId, amount: parseFloat(amount), date: new Date().toISOString() })
+      localStorage.setItem('transactions', JSON.stringify(tx))
       setSuccess('Purchase successful!')
       setAmount('')
     } catch (err) {

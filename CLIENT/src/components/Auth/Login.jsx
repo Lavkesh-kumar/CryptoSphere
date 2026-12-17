@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import './Login.css'
 
+const API = import.meta.env.VITE_API_URL
+
 function Login() {
   const navigate = useNavigate()
   const [formData, setFormData] = useState({ email: '', password: '' })
@@ -15,7 +17,7 @@ function Login() {
     setError('')
     setLoading(true)
     try {
-      const res = await fetch('http://localhost:8000/api/auth/login', {
+      const res = await fetch(`${API}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
@@ -24,7 +26,7 @@ function Login() {
       if (!res.ok) throw new Error(data.message || 'Login failed')
       localStorage.setItem('token', data.data.token)
       localStorage.setItem('user', JSON.stringify(data.data))
-      navigate('/')
+      navigate('/dashboard')
     } catch (err) {
       setError(err.message)
     } finally {

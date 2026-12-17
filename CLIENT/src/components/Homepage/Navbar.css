@@ -93,6 +93,8 @@
 
 .btn-logout:hover { border-color: #ef4444; color: #ef4444; }
 
+
+
 .menu-toggle {
   display: none;
   background: none;
@@ -104,7 +106,7 @@
 
 @media (max-width: 768px) {
   .menu-toggle { display: block; }
-  .navbar-links, .navbar-actions {
+  .navbar-links {
     display: none;
     flex-direction: column;
     position: absolute;
@@ -114,6 +116,19 @@
     background: #0f0f0f;
     padding: 1rem 2rem;
     gap: 1rem;
+    z-index: 99;
+  }
+  .navbar-actions {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 180px;
+    left: 0;
+    width: 100%;
+    background: #0f0f0f;
+    padding: 0 2rem 1rem;
+    gap: 1rem;
+    z-index: 99;
   }
   .navbar-links.open, .navbar-actions.open { display: flex; }
 }
