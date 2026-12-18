@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import './Hero.css'
 
 function Hero() {
@@ -7,7 +8,7 @@ function Hero() {
         <h1>Your Gateway to the <span>Decentralized Future.</span></h1>
         <p>Track, trade, and manage your crypto portfolio with real-time market data, advanced charting, and uncompromising security. Join the next generation of investors.</p>
         <div className="hero-actions">
-          <a href="#signup" className="btn-primary">Get Started</a>
+          <Link to="/signup" className="btn-primary">Get Started</Link>
           <a href="#features" className="btn-secondary">Explore Features</a>
         </div>
       </div>
