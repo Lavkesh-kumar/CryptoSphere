@@ -6,17 +6,21 @@ dotenv.config();
 const SECRET_KEY = process.env.SECRET_KEY;
 
 const auth = async (req, res, next) => {
-    try {
-        const token = req.header('Authorization').replace('Bearer ', '');
-        const decoded = jwt.verify(token, SECRET_KEY);
-        const user = await User.findOne({ _id: decoded.userId });
-        if (!user) throw new Error('please authenticate');
-        req.token = token;
-        req.user = user;
-        next();
-    } catch (e) {
-        res.status(401).send({ error: e.message });
-    }
+  try {
+    const header = req.header('Authorization') || '';
+    const token = header.startsWith('Bearer ') ? header.slice(7) : null;
+    if (!token) throw new Error('please authenticate');
+
+    const decoded = jwt.verify(token, SECRET_KEY);
+    const user = await User.findOne({ _id: decoded.userId });
+    if (!user) throw new Error('please authenticate');
+
+    req.token = token;
+    req.user = user;
+    next();
+  } catch {
+    res.status(401).json({ success: false, message: 'please authenticate' });
+  }
 };
 
 export default auth;
