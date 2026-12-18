@@ -32,7 +32,16 @@ function Dashboard() {
     return saved ? JSON.parse(saved) : []
   })
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    const token = localStorage.getItem('token')
+    try {
+      if (token) {
+        await fetch(`${API}/api/auth/logout`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${token}` },
+        })
+      }
+    } catch { /* log out locally regardless */ }
     localStorage.removeItem('token')
     localStorage.removeItem('user')
     navigate('/login')

@@ -121,8 +121,16 @@ router.post("/signup", validate(signupSchema), async (req, res, next) => {
 });
 
 router.delete('/logout', auth, async (req, res, next) => {
-  console.log("User logged out ", req.user);
-  res.status(200).json({ success: true, message: "Logged out successfully" });
+  try {
+    // Invalidate every token issued before this moment for this user.
+    await User.updateOne(
+      { _id: req.user._id },
+      { $set: { tokenValidAfter: new Date() } }
+    );
+    res.status(200).json({ success: true, message: "Logged out successfully" });
+  } catch (err) {
+    next(err);
+  }
 });
 
 export default router;

@@ -2,12 +2,23 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import './Navbar.css'
 
+const API = import.meta.env.VITE_API_URL
+
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const navigate = useNavigate()
   const user = JSON.parse(localStorage.getItem('user'))
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    const token = localStorage.getItem('token')
+    try {
+      if (token) {
+        await fetch(`${API}/api/auth/logout`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${token}` },
+        })
+      }
+    } catch { /* log out locally regardless */ }
     localStorage.removeItem('token')
     localStorage.removeItem('user')
     navigate('/login')

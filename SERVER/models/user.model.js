@@ -7,6 +7,9 @@ const UserSchema = new mongoose.Schema({
   password: { type: String, required: true },
   credits: { type: Number, required: true },
   stocks: { type: Array, required: true },
+  // Tokens with iat(time when jwt issued) older than this timestamp are considered logged out.
+  // Null/absent on pre-existing users means all their tokens remain valid.
+  tokenValidAfter: { type: Date, default: null },
 });
 
 const User = mongoose.model("User", UserSchema);
