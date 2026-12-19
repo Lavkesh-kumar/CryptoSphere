@@ -61,6 +61,7 @@ function CoinSell() {
       setSuccess(`Sold successfully! +$${trade_amount.toFixed(2)} credited.`)
       setQuantity('')
       setHolding(prev => ({ ...prev, quantity: prev.quantity - parseFloat(quantity) }))
+      setTimeout(() => navigate('/dashboard'), 1500)
     } catch (err) {
       setError(err.message)
     } finally {

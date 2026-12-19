@@ -51,6 +51,7 @@ function CoinBuy() {
       localStorage.setItem('transactions', JSON.stringify(tx))
       setSuccess('Purchase successful!')
       setAmount('')
+      setTimeout(() => navigate('/dashboard'), 1500)
     } catch (err) {
       setError(err.message)
     } finally {
