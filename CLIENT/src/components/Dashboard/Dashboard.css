@@ -330,7 +330,15 @@
 @media (max-width: 768px) {
   .dash-kpis { grid-template-columns: repeat(2, 1fr); }
   .dash-bottom { grid-template-columns: 1fr; }
-  .holdings-header, .holdings-row { grid-template-columns: 1.5fr 1fr 1fr 1fr; font-size: 0.8rem; padding: 0.75rem 1rem; }
+  .dash-charts { grid-template-columns: 1fr; }
+
+  .holdings-header, .holdings-row {
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    font-size: 0.8rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .holdings-header span:nth-child(3), .holdings-row span:nth-child(3),
   .holdings-header span:nth-child(5), .holdings-row span:nth-child(5),
   .holdings-header span:nth-child(6), .holdings-row span:nth-child(6) { display: none; }
 }
