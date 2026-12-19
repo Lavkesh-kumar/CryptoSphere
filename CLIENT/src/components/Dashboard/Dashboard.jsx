@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react'
-import { useNavigate, Link, useLocation } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import {
   LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
   PieChart, Pie, Cell, Legend
@@ -10,16 +10,8 @@ const API = import.meta.env.VITE_API_URL
 const COINGECKO = 'https://api.coingecko.com/api/v3'
 const COLORS = ['#f7931a', '#ef4444', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#14b8a6']
 
-const navLinks = [
-  { to: '/dashboard', label: '📊 Dashboard' },
-  { to: '/market',    label: '📈 Market'    },
-  { to: '/news',      label: '📰 News'      },
-]
-
 function Dashboard() {
   const navigate = useNavigate()
-  const location = useLocation()
-  const user = JSON.parse(localStorage.getItem('user'))
 
   const [portfolio, setPortfolio] = useState(null)
   const [liveData, setLiveData] = useState({})
@@ -31,21 +23,6 @@ function Dashboard() {
     const saved = localStorage.getItem('transactions')
     return saved ? JSON.parse(saved) : []
   })
-
-  const handleLogout = async () => {
-    const token = localStorage.getItem('token')
-    try {
-      if (token) {
-        await fetch(`${API}/api/auth/logout`, {
-          method: 'DELETE',
-          headers: { Authorization: `Bearer ${token}` },
-        })
-      }
-    } catch { /* log out locally regardless */ }
-    localStorage.removeItem('token')
-    localStorage.removeItem('user')
-    navigate('/login')
-  }
 
   const fetchPortfolio = useCallback(async (retries = 3) => {
     try {
@@ -111,37 +88,8 @@ function Dashboard() {
     return () => clearInterval(interval)
   }, [portfolio, fetchLivePrices])
 
-  const sidebar = (
-    <aside className="dash-sidebar">
-      <div className="dash-brand">
-        <img src="/logo-link.png" alt="logo" className="dash-logo" />
-        <span>Crypto<span className="dash-sphere">Sphere</span></span>
-      </div>
-      <nav className="dash-nav">
-        {navLinks.map(link => (
-          <Link key={link.to} to={link.to}
-            className={`dash-nav-link ${location.pathname === link.to ? 'active' : ''}`}>
-            {link.label}
-          </Link>
-        ))}
-      </nav>
-      <div className="dash-sidebar-footer">
-        <p className="dash-username">Hi, {user?.first_name} 👋</p>
-        <button className="dash-logout" onClick={handleLogout}>Logout</button>
-      </div>
-    </aside>
-  )
-
-  if (loading) return (
-    <div className="dash-layout">{sidebar}
-      <main className="dash-main"><div className="dash-state">Loading portfolio...</div></main>
-    </div>
-  )
-  if (error) return (
-    <div className="dash-layout">{sidebar}
-      <main className="dash-main"><div className="dash-state error">{error}</div></main>
-    </div>
-  )
+  if (loading) return <div className="dash-state">Loading portfolio...</div>
+  if (error) return <div className="dash-state error">{error}</div>
 
   // ── Computed values ──
   const totalInvested = portfolio.stocks.reduce((sum, s) => sum + s.total_amount, 0)
@@ -170,9 +118,7 @@ function Dashboard() {
   }))
 
   return (
-    <div className="dash-layout">
-      {sidebar}
-      <main className="dash-main">
+    <div className="dash-main">
 
         {/* ── Row 0: Header ── */}
         <div className="dash-header-row">
@@ -351,8 +297,6 @@ function Dashboard() {
             </div>
           </div>
         </div>
-
-      </main>
     </div>
   )
 }

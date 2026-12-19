@@ -1,5 +1,6 @@
 import NewsList from '../components/News/NewsList'
+import AuthNavbar from '../components/Auth/AuthNavbar'
 
 export default function NewsPage() {
-  return <NewsList />
+  return <AuthNavbar><NewsList /></AuthNavbar>
 }

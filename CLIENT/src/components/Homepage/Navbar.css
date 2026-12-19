@@ -28,6 +28,10 @@
 
 .brand-sphere { color: #ef4444; }
 
+/* On desktop the menu container is transparent so the links and action
+   buttons participate in the navbar flex row exactly as before. */
+.navbar-menu { display: contents; }
+
 .navbar-links {
   display: flex;
   gap: 2rem;
@@ -74,12 +78,6 @@
 
 .btn-signup:hover { background: #e07d0e; }
 
-.navbar-username {
-  color: #f0f0f0;
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
 .btn-logout {
   background: none;
   border: 1px solid #333;
@@ -93,8 +91,6 @@
 
 .btn-logout:hover { border-color: #ef4444; color: #ef4444; }
 
-
-
 .menu-toggle {
   display: none;
   background: none;
@@ -104,31 +100,36 @@
   cursor: pointer;
 }
 
+/* Mobile menu: one panel anchored below the navbar itself — no magic
+   pixel offsets — with thumb-sized tap targets. */
 @media (max-width: 768px) {
   .menu-toggle { display: block; }
-  .navbar-links {
+
+  .navbar-menu {
     display: none;
-    flex-direction: column;
     position: absolute;
-    top: 60px;
+    top: 100%;
     left: 0;
-    width: 100%;
+    right: 0;
+    flex-direction: column;
+    gap: 0.75rem;
     background: #0f0f0f;
-    padding: 1rem 2rem;
-    gap: 1rem;
+    border-bottom: 1px solid #1e1e1e;
+    padding: 0.5rem 2rem 1.25rem;
     z-index: 99;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
   }
+
+  .navbar-menu.open { display: flex; }
+
+  .navbar-links { flex-direction: column; gap: 0.25rem; }
+  .navbar-links a { display: block; padding: 0.75rem 0; font-size: 1rem; }
+
   .navbar-actions {
-    display: none;
     flex-direction: column;
-    position: absolute;
-    top: 180px;
-    left: 0;
-    width: 100%;
-    background: #0f0f0f;
-    padding: 0 2rem 1rem;
-    gap: 1rem;
-    z-index: 99;
+    align-items: stretch;
+    gap: 0.75rem;
   }
-  .navbar-links.open, .navbar-actions.open { display: flex; }
+  .navbar-actions a,
+  .navbar-actions button { text-align: center; padding: 0.75rem 1rem; }
 }

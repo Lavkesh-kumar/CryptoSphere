@@ -18,6 +18,7 @@ CryptoSphere is a cryptocurrency portfolio platform that combines live market da
 - **Portfolio analytics** — a dashboard with portfolio value, P&L, holdings with live prices and 7-day sparklines, asset-allocation donut chart, recent transactions, and top movers refreshed every 30 seconds.
 - **Secure authentication** — email/password signup and login, bcrypt-hashed passwords, zod-validated request bodies, and server-enforced logout that invalidates outstanding tokens.
 - **Crypto news feed** — the latest crypto articles, fetched through the server so the news API key never reaches the browser, and cached client-side for 24 hours.
+- **Mobile navigation** — a hamburger menu on public pages and a dedicated bottom tab bar on authenticated pages, so the app remains fully navigable at any device size.
 - **Landing page** — hero, features, about, and call-to-action sections with responsive styling.
 
 ## Project structure
@@ -27,7 +28,7 @@ CryptoSphere/
 ├── CLIENT/                 # React + Vite frontend
 │   ├── public/             # favicon, logo, hero animation (served at web root)
 │   └── src/
-│       ├── components/     # Auth, Dashboard, Homepage, Market, News, Sell
+│       ├── components/     # Auth (Login/Signup + AuthNavbar shell), Dashboard, Homepage, Market, News, Sell
 │       ├── pages/          # route-level wrappers (App.jsx maps routes to these)
 │       ├── App.jsx         # router; PrivateRoute guards token-protected pages
 │       ├── main.jsx
